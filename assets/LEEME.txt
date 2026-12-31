@@ -1,0 +1,14 @@
+FOTOS
+Guarda aqui las fotos en minusculas y con extension .jpg:
+marzo.jpg abril.jpg mayo.jpg junio.jpg julio.jpg agosto.jpg
+septiembre.jpg octubre.jpg noviembre.jpg diciembre.jpg
+
+VARIAS FOTOS EN UN MES
+Agrega -2, -3, -4... sin saltar numeros. Se arma un carrusel solo:
+marzo.jpg  marzo-2.jpg  marzo-3.jpg
+
+PIES DE FOTO
+Se escriben al inicio de script.js, en la lista MESES.
+
+CANCION (opcional)
+yoko.mp3, solo si cambias reproductor a "mp3" en script.js.
