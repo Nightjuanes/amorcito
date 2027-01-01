@@ -12,23 +12,32 @@ const CANCION = {
 };
 
 // "fecha" sale de los datos de cada foto. En "pie" puedes escribir una frase corta (opcional).
+// "nota" es el texto que sale primero de cada sobre.
 // Para quitar una foto, borra su línea. Para agregar, guarda el archivo en assets/ y suma una línea.
 const MESES = [
-  { nombre: "Marzo", fotos: [
+  { nombre: "Marzo",
+    nota: "Nos conocimos un 4 de marzo. Empezamos a hablar y te me hiciste una mujer muy bonita. Todo pasó tan rápido que viajamos a Villa de Leyva y conecté de una forma que nunca antes. Le hiciste un clic a mi vida.",
+    fotos: [
     { archivo: "marzo.jpg", fecha: "22 de marzo", pie: "" },
     { archivo: "marzo-2.jpg", fecha: "22 de marzo", pie: "" },
     { archivo: "marzo-3.jpg", fecha: "22 de marzo", pie: "" },
   ] },
-  { nombre: "Abril", fotos: [
+  { nombre: "Abril",
+    nota: "No encontré muchas fotos, pero salimos de rumba y cada vez me encantabas más.",
+    fotos: [
     { archivo: "abril.jpg", fecha: "19 de abril", pie: "" },
     { archivo: "abril.mp4", fecha: "19 de abril", pie: "" },
   ] },
-  { nombre: "Mayo", fotos: [
+  { nombre: "Mayo",
+    nota: "El 22 de mayo, la fecha en que te pedí ser mi novia. Una fecha que va a quedar marcada en nuestras vidas, donde oficialmente te volviste mi novia.",
+    fotos: [
     { archivo: "mayo.jpg", fecha: "22 de mayo", pie: "" },
     { archivo: "mayo-2.jpg", fecha: "22 de mayo", pie: "" },
     { archivo: "mayo-3.jpg", fecha: "22 de mayo", pie: "" },
   ] },
-  { nombre: "Junio", fotos: [
+  { nombre: "Junio",
+    nota: "Un mes de muchos viajes. Empezamos conociendo mi casa, donde la pasamos muy bien y le caíste muy bien a mi familia. Cada vez más convencido de que eres el amor de mi vida. Además nos fuimos a la costa y disfrutamos un montón en familia.",
+    fotos: [
     { archivo: "junio.jpg", fecha: "13 de junio", pie: "" },
     { archivo: "junio-2.jpg", fecha: "13 de junio", pie: "" },
     { archivo: "junio-3.jpg", fecha: "14 de junio", pie: "" },
@@ -39,19 +48,25 @@ const MESES = [
     { archivo: "junio-8.jpg", fecha: "29 de junio", pie: "" },
     { archivo: "junio-9.jpg", fecha: "29 de junio", pie: "" },
   ] },
-  { nombre: "Julio", fotos: [
+  { nombre: "Julio",
+    nota: "El mes donde empezamos la relación a distancia. Me acompañaste en mi cumpleaños y lo hiciste sentir una fecha especial, aun estando lejos de casa.",
+    fotos: [
     { archivo: "julio.jpg", fecha: "25 de julio", pie: "" },
     { archivo: "julio-2.jpg", fecha: "25 de julio", pie: "" },
     { archivo: "julio-3.jpg", fecha: "25 de julio", pie: "" },
   ] },
-  { nombre: "Agosto", fotos: [
+  { nombre: "Agosto",
+    nota: "Cumplimos una experiencia muy bonita, que fue montar en globo. La pasamos muy chévere, y es una de esas experiencias únicas.",
+    fotos: [
     { archivo: "agosto.jpg", fecha: "1 de agosto", pie: "" },
     { archivo: "agosto-2.jpg", fecha: "1 de agosto", pie: "" },
     { archivo: "agosto-3.jpg", fecha: "1 de agosto", pie: "" },
     { archivo: "agosto-4.jpg", fecha: "1 de agosto", pie: "" },
     { archivo: "agosto-5.jpg", fecha: "2 de agosto", pie: "" },
   ] },
-  { nombre: "Septiembre", fotos: [
+  { nombre: "Septiembre",
+    nota: "¡Escapadita a Colombia! Fue el cumple de mi mamá, viniste con nosotros y la pasamos genial. Tuvimos nuestro festival, y fue una gran alegría en ese tiempo en México.",
+    fotos: [
     { archivo: "septiembre.jpg", fecha: "6 de septiembre", pie: "" },
     { archivo: "septiembre-2.jpg", fecha: "6 de septiembre", pie: "" },
     { archivo: "septiembre-3.jpg", fecha: "6 de septiembre", pie: "" },
@@ -60,19 +75,25 @@ const MESES = [
     { archivo: "septiembre-6.jpg", fecha: "12 de septiembre", pie: "" },
     { archivo: "septiembre-7.jpg", fecha: "12 de septiembre", pie: "" },
   ] },
-  { nombre: "Octubre", fotos: [
+  { nombre: "Octubre",
+    nota: "Disfrazados juntos, donde nos veíamos hermosos. Nos vimos y acabamos ese tiempo de distancia que tuvimos.",
+    fotos: [
     { archivo: "octubre.jpg", fecha: "31 de octubre", pie: "" },
     { archivo: "octubre-2.jpg", fecha: "31 de octubre", pie: "" },
     { archivo: "octubre-3.jpg", fecha: "31 de octubre", pie: "" },
   ] },
-  { nombre: "Noviembre", fotos: [
+  { nombre: "Noviembre",
+    nota: "¡Cumple de mi amorcito hermoso! Se pasó bonito, y todo para hacerte sentir especial.",
+    fotos: [
     { archivo: "noviembre.jpg", fecha: "7 de noviembre", pie: "" },
     { archivo: "noviembre-2.jpg", fecha: "7 de noviembre", pie: "" },
     { archivo: "noviembre-3.jpg", fecha: "11 de noviembre", pie: "" },
     { archivo: "noviembre-4.jpg", fecha: "15 de noviembre", pie: "" },
     { archivo: "noviembre-5.jpg", fecha: "22 de noviembre", pie: "" },
   ] },
-  { nombre: "Diciembre", fotos: [
+  { nombre: "Diciembre",
+    nota: "Conocí de dónde eres, tus raíces y tu lugar especial. Compartimos navidades y vimos un alumbrado navideño muy bonito.",
+    fotos: [
     { archivo: "diciembre.jpg", fecha: "13 de diciembre", pie: "" },
     { archivo: "diciembre-2.jpg", fecha: "14 de diciembre", pie: "" },
     { archivo: "diciembre-3.jpg", fecha: "18 de diciembre", pie: "" },
@@ -255,13 +276,19 @@ function crearMeses() {
     lam.className = "lamina mes";
     lam.innerHTML = `<h2>${mes.nombre}</h2><div class="pila"></div>`;
     const pila = lam.lastElementChild;
-    mes.piezas = mes.fotos.map((f, n) => {
+    mes.piezas = [{ nota: mes.nota }, ...mes.fotos].map((f, n) => {
       const fig = document.createElement("figure");
-      fig.className = "polaroid" + (n ? "" : " del-sobre");
+      fig.className = "polaroid" + (n ? "" : " nota del-sobre");
       const lado = (n + m) % 2 ? 1 : -1;
       fig.style.setProperty("--r", `${lado * (1.2 + (n * 7 % 4) * .8)}deg`);
       fig.style.setProperty("--x", `${lado * (n * 5 % 3) * 3}px`);
       fig.style.setProperty("--y", `${(n * 3 % 5 - 2) * 3}px`);
+      if (!n) { // la nota que sale del sobre
+        const p = document.createElement("p");
+        p.textContent = f.nota;
+        fig.append(p); pila.append(fig);
+        return { fig, lista: Promise.resolve() };
+      }
       const video = /\.(mp4|mov)$/i.test(f.archivo);
       const medio = document.createElement(video ? "video" : "img");
       if (video) { medio.muted = medio.loop = medio.playsInline = true; medio.setAttribute("playsinline", ""); medio.preload = "none"; }
@@ -319,10 +346,10 @@ async function ir(i, f) {
   if (fin && llega) setTimeout(() => mio === turno && confeti(90), 700);
 
   MESES.forEach((m) => m.piezas.forEach((p) => p.video && p.medio.pause()));
-  if (!mes) { piezas.slice(0, 3).forEach(cargar); return; }
+  if (!mes) { piezas.slice(0, 4).forEach(cargar); return; }
 
   const p = mes.piezas[f];
-  const sobre = llega && f === 0; // al entrar al mes, la primera foto sale del sobre
+  const sobre = llega && f === 0; // al entrar al mes, la nota sale del sobre
   if (sobre) {
     mes.piezas.forEach((q) => q.fig.classList.remove("puesta"));
     mes.sobre.classList.remove("ido", "abierto");
