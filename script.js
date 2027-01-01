@@ -11,22 +11,73 @@ const CANCION = {
   mp3: "./assets/yoko.mp3",
 };
 
-// Un pie de foto por cada foto, en orden. Ejemplo:
-// pies: ["Nuestra primera salida", "Ese atardecer"]
-// Las fotos se buscan solas: assets/marzo.jpg, assets/marzo-2.jpg, assets/marzo-3.jpg...
+// "fecha" sale de los datos de cada foto. En "pie" puedes escribir una frase corta (opcional).
+// Para quitar una foto, borra su línea. Para agregar, guarda el archivo en assets/ y suma una línea.
 const MESES = [
-  { archivo: "marzo",      nombre: "Marzo",      pies: [""] },
-  { archivo: "abril",      nombre: "Abril",      pies: [""] },
-  { archivo: "mayo",       nombre: "Mayo",       pies: [""] },
-  { archivo: "junio",      nombre: "Junio",      pies: [""] },
-  { archivo: "julio",      nombre: "Julio",      pies: [""] },
-  { archivo: "agosto",     nombre: "Agosto",     pies: [""] },
-  { archivo: "septiembre", nombre: "Septiembre", pies: [""] },
-  { archivo: "octubre",    nombre: "Octubre",    pies: [""] },
-  { archivo: "noviembre",  nombre: "Noviembre",  pies: [""] },
-  { archivo: "diciembre",  nombre: "Diciembre",  pies: [""] },
+  { nombre: "Marzo", fotos: [
+    { archivo: "marzo.jpg", fecha: "22 de marzo", pie: "" },
+    { archivo: "marzo-2.jpg", fecha: "22 de marzo", pie: "" },
+    { archivo: "marzo-3.jpg", fecha: "22 de marzo", pie: "" },
+  ] },
+  { nombre: "Abril", fotos: [
+    { archivo: "abril.jpg", fecha: "19 de abril", pie: "" },
+    { archivo: "abril.mp4", fecha: "19 de abril", pie: "" },
+  ] },
+  { nombre: "Mayo", fotos: [
+    { archivo: "mayo.jpg", fecha: "22 de mayo", pie: "" },
+    { archivo: "mayo-2.jpg", fecha: "22 de mayo", pie: "" },
+    { archivo: "mayo-3.jpg", fecha: "22 de mayo", pie: "" },
+  ] },
+  { nombre: "Junio", fotos: [
+    { archivo: "junio.jpg", fecha: "13 de junio", pie: "" },
+    { archivo: "junio-2.jpg", fecha: "13 de junio", pie: "" },
+    { archivo: "junio-3.jpg", fecha: "14 de junio", pie: "" },
+    { archivo: "junio-4.jpg", fecha: "25 de junio", pie: "" },
+    { archivo: "junio-5.jpg", fecha: "26 de junio", pie: "" },
+    { archivo: "junio-6.jpg", fecha: "27 de junio", pie: "" },
+    { archivo: "junio-7.jpg", fecha: "28 de junio", pie: "" },
+    { archivo: "junio-8.jpg", fecha: "29 de junio", pie: "" },
+    { archivo: "junio-9.jpg", fecha: "29 de junio", pie: "" },
+  ] },
+  { nombre: "Julio", fotos: [
+    { archivo: "julio.jpg", fecha: "25 de julio", pie: "" },
+    { archivo: "julio-2.jpg", fecha: "25 de julio", pie: "" },
+    { archivo: "julio-3.jpg", fecha: "25 de julio", pie: "" },
+  ] },
+  { nombre: "Agosto", fotos: [
+    { archivo: "agosto.jpg", fecha: "1 de agosto", pie: "" },
+    { archivo: "agosto-2.jpg", fecha: "1 de agosto", pie: "" },
+    { archivo: "agosto-3.jpg", fecha: "1 de agosto", pie: "" },
+    { archivo: "agosto-4.jpg", fecha: "1 de agosto", pie: "" },
+    { archivo: "agosto-5.jpg", fecha: "2 de agosto", pie: "" },
+  ] },
+  { nombre: "Septiembre", fotos: [
+    { archivo: "septiembre.jpg", fecha: "6 de septiembre", pie: "" },
+    { archivo: "septiembre-2.jpg", fecha: "6 de septiembre", pie: "" },
+    { archivo: "septiembre-3.jpg", fecha: "6 de septiembre", pie: "" },
+    { archivo: "septiembre-4.jpg", fecha: "6 de septiembre", pie: "" },
+    { archivo: "septiembre-5.jpg", fecha: "11 de septiembre", pie: "" },
+    { archivo: "septiembre-6.jpg", fecha: "12 de septiembre", pie: "" },
+    { archivo: "septiembre-7.jpg", fecha: "12 de septiembre", pie: "" },
+  ] },
+  { nombre: "Octubre", fotos: [
+    { archivo: "octubre.jpg", fecha: "31 de octubre", pie: "" },
+    { archivo: "octubre-2.jpg", fecha: "31 de octubre", pie: "" },
+    { archivo: "octubre-3.jpg", fecha: "31 de octubre", pie: "" },
+  ] },
+  { nombre: "Noviembre", fotos: [
+    { archivo: "noviembre.jpg", fecha: "7 de noviembre", pie: "" },
+    { archivo: "noviembre-2.jpg", fecha: "7 de noviembre", pie: "" },
+    { archivo: "noviembre-3.jpg", fecha: "11 de noviembre", pie: "" },
+    { archivo: "noviembre-4.jpg", fecha: "15 de noviembre", pie: "" },
+    { archivo: "noviembre-5.jpg", fecha: "22 de noviembre", pie: "" },
+  ] },
+  { nombre: "Diciembre", fotos: [
+    { archivo: "diciembre.jpg", fecha: "13 de diciembre", pie: "" },
+    { archivo: "diciembre-2.jpg", fecha: "14 de diciembre", pie: "" },
+    { archivo: "diciembre-3.jpg", fecha: "18 de diciembre", pie: "" },
+  ] },
 ];
-const MAX_FOTOS_POR_MES = 12;
 
 /* ============================================================
    DE AQUÍ PARA ABAJO NO HACE FALTA TOCAR NADA
@@ -87,9 +138,8 @@ async function abrir() {
   $("experiencia").hidden = false;
   $("espera").classList.add("fuera");
   document.body.classList.remove("bloqueada");
-  scrollTo(0, 0);
   montarCancion();
-  observar();
+  ir(0, 0);
   confeti(130);
   await esperar(1000);
   $("espera").hidden = true;
@@ -124,7 +174,7 @@ function cielo() {
   }
   let ultimo = 0;
   function ciclo(t) {
-    if (t - ultimo > 45 && scrollY < alto) { dibujar(t); ultimo = t; }
+    if (t - ultimo > 45) { dibujar(t); ultimo = t; }
     requestAnimationFrame(ciclo);
   }
   medir();
@@ -162,28 +212,6 @@ function confeti(cantidad) {
   })(inicio);
 }
 
-/* ---------- Carta y amanecer ---------- */
-function prepararCarta() {
-  const p = $("mensaje");
-  const frases = p.textContent.match(/[^.;]+[.;]\s*/g);
-  p.replaceChildren(...frases.map((texto, i) => {
-    const s = document.createElement("span");
-    s.className = "frase"; s.textContent = texto;
-    s.style.transitionDelay = `${.9 + i * .85}s`;
-    return s;
-  }));
-}
-function observar() {
-  requestAnimationFrame(() => requestAnimationFrame(() => $("carta").classList.add("visible")));
-  const ob = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    ob.disconnect();
-    $("amanecer").classList.add("visible");
-    confeti(80);
-  }, { threshold: .4 });
-  ob.observe(document.querySelector(".horizonte"));
-}
-
 /* ---------- Canción ---------- */
 function montarCancion() {
   const caja = $("reproductor");
@@ -201,127 +229,156 @@ function montarCancion() {
 function mezclar(a, b, t) {
   const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const A = n(a), B = n(b);
-  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(" ")})`;
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
 }
-const hex = (rgb) => "#" + rgb.match(/\d+/g).map((v) => (+v).toString(16).padStart(2, "0")).join("");
+function tramo(colores, t) { // color dentro de una escala, t de 0 a 1
+  const p = t * (colores.length - 1), i = Math.min(colores.length - 2, Math.floor(p));
+  return mezclar(colores[i], colores[i + 1], p - i);
+}
+function vestirSobre(el, i) { // del lavanda de la noche al durazno del amanecer
+  const c = tramo(["#b9abe3", "#f0a9b8", "#ffd2a0"], i / (MESES.length - 1));
+  el.classList.add("sobre");
+  el.innerHTML = `<span class="fondo"></span><span class="tarjeta"></span><span class="frente"></span>
+    <span class="nombre">${MESES[i].nombre}</span><span class="solapa"></span><span class="sello"></span>`;
+  el.style.setProperty("--c", c);
+  el.style.setProperty("--c-med", mezclar(c, "#7a3350", .16));
+  el.style.setProperty("--c-osc", mezclar(c, "#3a1f45", .45));
+  return el;
+}
 
-function crearSobres() {
-  MESES.forEach((mes, i) => {
-    // Del lavanda de la noche al durazno del amanecer
-    const t = i / (MESES.length - 1);
-    const c = hex(t < .5 ? mezclar("#b9abe3", "#f0a9b8", t * 2) : mezclar("#f0a9b8", "#ffd2a0", t * 2 - 1));
-    const li = document.createElement("li");
-    li.innerHTML = `<button class="sobre" type="button" aria-label="Abrir ${mes.nombre}">
-      <span class="fondo"></span><span class="tarjeta"></span><span class="frente"></span>
-      <span class="nombre">${mes.nombre}</span><span class="solapa"></span><span class="sello"></span></button>`;
-    const b = li.firstElementChild;
-    b.style.setProperty("--c", c);
-    b.style.setProperty("--c-med", mezclar(c, "#7a3350", .16));
-    b.style.setProperty("--c-osc", mezclar(c, "#3a1f45", .45));
-    b.addEventListener("click", async () => {
-      const nuevo = !b.classList.contains("abierto");
-      b.classList.add("abierto");
-      buscarFotos(i); // empieza a cargar mientras se abre el sobre
-      if (nuevo && !calma) await esperar(620);
-      mostrarMes(i);
+/* ---------- Armar los meses ---------- */
+const exp = $("experiencia"), indice = $("indice");
+
+function crearMeses() {
+  MESES.forEach((mes, m) => {
+    const lam = document.createElement("section");
+    lam.className = "lamina mes";
+    lam.innerHTML = `<h2>${mes.nombre}</h2><div class="pila"></div>`;
+    const pila = lam.lastElementChild;
+    mes.piezas = mes.fotos.map((f, n) => {
+      const fig = document.createElement("figure");
+      fig.className = "polaroid" + (n ? "" : " del-sobre");
+      const lado = (n + m) % 2 ? 1 : -1;
+      fig.style.setProperty("--r", `${lado * (1.2 + (n * 7 % 4) * .8)}deg`);
+      fig.style.setProperty("--x", `${lado * (n * 5 % 3) * 3}px`);
+      fig.style.setProperty("--y", `${(n * 3 % 5 - 2) * 3}px`);
+      const video = /\.(mp4|mov)$/i.test(f.archivo);
+      const medio = document.createElement(video ? "video" : "img");
+      if (video) { medio.muted = medio.loop = medio.playsInline = true; medio.setAttribute("playsinline", ""); medio.preload = "none"; }
+      else { medio.alt = f.pie || `Foto del ${f.fecha}`; medio.draggable = false; }
+      const pie = document.createElement("figcaption");
+      pie.textContent = f.pie || f.fecha;
+      if (f.pie) { const s = document.createElement("small"); s.textContent = f.fecha; pie.append(s); }
+      fig.append(medio, pie);
+      pila.append(fig);
+      return { fig, medio, video, src: `./assets/${f.archivo}` };
     });
-    mes.boton = b;
-    $("sobres").append(li);
+    mes.sobre = vestirSobre(document.createElement("div"), m);
+    pila.append(mes.sobre);
+    $("amanecer").before(lam);
+    mes.lamina = lam;
+
+    const li = document.createElement("li");
+    const b = vestirSobre(document.createElement("button"), m);
+    b.type = "button";
+    b.onclick = () => { indice.close(); ir(laminas.indexOf(lam), 0); };
+    li.append(b); $("sobres").append(li);
   });
 }
-
-/* ---------- Fotos ---------- */
-const cargar = (src) => new Promise((ok) => {
-  const img = new Image();
-  img.onload = () => ok(true); img.onerror = () => ok(false);
-  img.src = src;
-});
-function buscarFotos(i) {
-  const mes = MESES[i];
-  return mes.fotos ??= (async () => {
-    const lista = [];
-    for (let n = 1; n <= MAX_FOTOS_POR_MES; n++) {
-      const src = `./assets/${mes.archivo}${n > 1 ? `-${n}` : ""}.jpg`;
-      if (!(await cargar(src))) break;
-      lista.push(src);
-    }
-    if (!lista.length) mes.fotos = null; // permite reintentar si falló la conexión
-    return lista;
+function cargar(p) {
+  return p.lista ??= (async () => {
+    p.medio.src = p.src;
+    if (p.video) {
+      p.medio.preload = "auto";
+      await new Promise((r) => { p.medio.onloadeddata = p.medio.onerror = r; });
+    } else await p.medio.decode().catch(() => {});
   })();
 }
 
-/* ---------- Visor ---------- */
-const visor = $("visor"), carrete = $("carrete");
-let actual = 0, foto = 0, total = 0;
+/* ---------- Navegación ---------- */
+let laminas = [], piezas = [], en = 0, foto = 0, turno = 0;
+const mesDe = (i) => MESES.find((m) => m.lamina === laminas[i]);
+const pasos = (i) => mesDe(i)?.piezas.length ?? 1;
 
-async function mostrarMes(i) {
-  actual = i; foto = 0; total = 0;
-  const mes = MESES[i];
-  mes.boton.classList.add("abierto");
-  $("visor-mes").textContent = mes.nombre;
-  $("visor-pie").textContent = "";
-  carrete.replaceChildren(); $("puntos").replaceChildren();
-  $("foto-ant").hidden = $("foto-sig").hidden = true;
-  const ant = MESES[i - 1], sig = MESES[i + 1];
-  $("mes-ant").textContent = ant?.nombre ?? ""; $("mes-ant").style.visibility = ant ? "" : "hidden";
-  $("mes-sig").textContent = sig?.nombre ?? ""; $("mes-sig").style.visibility = sig ? "" : "hidden";
-  if (!visor.open) { visor.showModal(); document.documentElement.classList.add("visor-abierto"); }
-  const pol = $("polaroid");
-  pol.classList.remove("sale"); void pol.offsetWidth; pol.classList.add("sale");
+async function ir(i, f) {
+  const mio = ++turno, mes = mesDe(i), llega = i !== en || !laminas[i].classList.contains("activa");
+  en = i; foto = f;
+  laminas.forEach((l, n) => {
+    l.classList.toggle("activa", n === i);
+    l.classList.toggle("pasada", n < i);
+    l.inert = n !== i;
+  });
+  const t = i / (laminas.length - 1), fin = i === laminas.length - 1;
+  exp.style.backgroundColor = tramo(["#14122b", "#1f1738", "#3a1f45", "#7a3350", "#b8566a"], t);
+  $("estrellas").style.opacity = Math.max(0, 1 - t * 1.5);
+  exp.classList.toggle("al-final", fin);
+  document.querySelector('meta[name="theme-color"]').content = fin ? "#b8566a" : exp.style.backgroundColor;
+  $("anterior").disabled = i === 0 && f === 0;
+  $("siguiente").disabled = fin;
+  [...$("avance").children].forEach((b, n) => b.style.setProperty("--p", n < i ? 1 : n > i ? 0 : (f + 1) / pasos(i)));
+  if (fin && llega) setTimeout(() => mio === turno && confeti(90), 700);
 
-  const fotos = await buscarFotos(i);
-  if (actual !== i || !visor.open) return; // cambió de mes mientras cargaba
-  total = fotos.length;
-  if (!total) {
-    const d = document.createElement("div");
-    d.className = "foto vacia";
-    d.textContent = enPrueba ? `Falta la foto assets/${mes.archivo}.jpg` : "No se pudo cargar la foto. Cierra y vuelve a abrir el sobre.";
-    carrete.replaceChildren(d);
-    return;
+  MESES.forEach((m) => m.piezas.forEach((p) => p.video && p.medio.pause()));
+  if (!mes) { piezas.slice(0, 3).forEach(cargar); return; }
+
+  const p = mes.piezas[f];
+  const sobre = llega && f === 0; // al entrar al mes, la primera foto sale del sobre
+  if (sobre) {
+    mes.piezas.forEach((q) => q.fig.classList.remove("puesta"));
+    mes.sobre.classList.remove("ido", "abierto");
+  } else mes.sobre.classList.add("ido");
+  const donde = piezas.indexOf(p);
+  const lista = cargar(p).then(() => { piezas.slice(donde + 1, donde + 5).forEach(cargar); });
+  if (sobre) {
+    await esperar(calma ? 0 : 650); if (mio !== turno) return;
+    mes.sobre.classList.add("abierto");
+    await esperar(calma ? 0 : 600);
   }
-  carrete.replaceChildren(...fotos.map((src, n) => {
-    const d = document.createElement("div"); d.className = "foto";
-    const velo = new Image(); velo.className = "velo"; velo.alt = ""; velo.src = src;
-    const img = new Image(); img.className = "imagen"; img.src = src;
-    img.alt = mes.pies[n] || `Foto ${n + 1} de ${mes.nombre}`;
-    d.append(velo, img); return d;
-  }));
-  carrete.scrollLeft = 0;
-  if (total > 1) $("puntos").replaceChildren(...fotos.map(() => document.createElement("i")));
-  pintarFoto();
-  if (sig) buscarFotos(i + 1);
+  await Promise.race([lista, esperar(8000)]);
+  if (mio !== turno) return;
+  mes.sobre.classList.add("ido");
+  mes.piezas.forEach((q, n) => q.fig.classList.toggle("puesta", n <= f));
+  if (p.video) p.medio.play().catch(() => {});
 }
-function pintarFoto() {
-  $("visor-pie").textContent = MESES[actual].pies[foto] ?? "";
-  [...$("puntos").children].forEach((p, n) => p.classList.toggle("activo", n === foto));
-  $("foto-ant").hidden = total < 2 || foto === 0;
-  $("foto-sig").hidden = total < 2 || foto === total - 1;
+function siguiente() {
+  if (foto < pasos(en) - 1) ir(en, foto + 1);
+  else if (en < laminas.length - 1) ir(en + 1, 0);
 }
-const irA = (n) => carrete.scrollTo({ left: n * carrete.clientWidth, behavior: calma ? "auto" : "smooth" });
+function anterior() {
+  if (foto > 0) ir(en, foto - 1);
+  else if (en > 0) ir(en - 1, pasos(en - 1) - 1);
+}
 
-carrete.addEventListener("scroll", () => {
-  const n = Math.round(carrete.scrollLeft / carrete.clientWidth);
-  if (total && n !== foto && n >= 0 && n < total) { foto = n; pintarFoto(); }
-}, { passive: true });
-$("foto-ant").onclick = () => irA(foto - 1);
-$("foto-sig").onclick = () => irA(foto + 1);
-$("mes-ant").onclick = () => mostrarMes(actual - 1);
-$("mes-sig").onclick = () => mostrarMes(actual + 1);
-$("cerrar").onclick = () => visor.close();
-visor.addEventListener("click", (e) => { if (e.target === visor || e.target.classList.contains("visor-caja")) visor.close(); });
-visor.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowRight" && foto < total - 1) { e.preventDefault(); irA(foto + 1); }
-  if (e.key === "ArrowLeft" && foto > 0) { e.preventDefault(); irA(foto - 1); }
-});
-visor.addEventListener("close", () => {
-  document.documentElement.classList.remove("visor-abierto");
-  MESES[actual].boton.focus({ preventScroll: true });
-});
+function conectar() {
+  laminas = [...document.querySelectorAll(".lamina")];
+  piezas = MESES.flatMap((m) => m.piezas);
+  $("avance").replaceChildren(...laminas.map(() => document.createElement("i")));
+  $("siguiente").onclick = siguiente;
+  $("anterior").onclick = anterior;
+  $("repetir").onclick = () => ir(0, 0);
+  $("ver-meses").onclick = () => indice.showModal();
+  $("cerrar").onclick = () => indice.close();
+  addEventListener("keydown", (e) => {
+    if (!abierta || indice.open) return;
+    if (e.key === "ArrowRight") siguiente();
+    if (e.key === "ArrowLeft") anterior();
+  });
+  // Deslizar, o tocar el lado derecho / izquierdo de la pantalla
+  let x0 = null, y0 = 0;
+  exp.addEventListener("pointerdown", (e) => { x0 = e.target.closest("button, a, audio") ? null : e.clientX; y0 = e.clientY; });
+  exp.addEventListener("pointercancel", () => { x0 = null; });
+  exp.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return dx < 0 ? siguiente() : anterior();
+    if (Math.hypot(dx, dy) > 10) return;
+    if (e.clientX < innerWidth * .3) anterior(); else siguiente();
+  });
+}
 
 /* ---------- Inicio ---------- */
 (async function iniciar() {
-  history.scrollRestoration = "manual";
-  cielo(); prepararCarta(); crearSobres();
+  cielo(); crearMeses(); conectar();
   if (preview === "true") return abrir();
   if (faltan() <= 0) await Promise.race([sincronizar(), esperar(4000)]); // confirma antes de abrir
   else sincronizar().then(pintar);

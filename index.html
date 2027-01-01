@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es-CO">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,15 +7,12 @@
   <meta name="description" content="Se abre el 1 de enero a las 12:00 a. m.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14122b">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314122b'/><circle cx='12' cy='16' r='5' fill='%23f7d08a'/><circle cx='20' cy='16' r='5' fill='%23f3a0a8'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314122b'/><circle cx='12' cy='16' r='5' fill='%23f7d08a'/><circle cx='20' cy='16' r='5' fill='%23f3a0a8'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body class="bloqueada">
 
   <canvas id="estrellas" aria-hidden="true"></canvas>
@@ -40,83 +36,59 @@
   <div id="destello" aria-hidden="true"></div>
   <canvas id="confeti" aria-hidden="true"></canvas>
 
-  <!-- Experiencia completa -->
+  <!-- Experiencia completa: una pantalla a la vez -->
   <main id="experiencia" hidden>
+    <div class="barra">
+      <div class="avance" id="avance" aria-hidden="true"></div>
+      <button type="button" class="ver-meses" id="ver-meses">Meses</button>
+    </div>
 
-    <section class="carta" id="carta">
+    <section class="lamina carta">
       <h1>Hola mi amor,</h1>
-      <p id="mensaje">este año te encontré y me siento muy agradecido de tenerte en mi vida. Desde que estás, todo es
-        diferente; eres una mujer muy linda y perfecta, que me ayudó a encontrar una mejor relación con Dios y me está
-        haciendo mejor persona desde el día que te conoci. Gracias por los momentos difíciles que pasamos en esa
-        relación a distancia, con la que fuiste muy valiente en aceptarla y en confiar en mí, porque nos amábamos y
-        sabíamos que no nos podíamos perder el uno al otro, porque somos los amores de nuestras vidas. Entonces vamos a
-        realizar un pequeño recap de este año tan espectacular y tan bueno, que quedará marcado para el resto de
-        nuestras vidas.</p>
+      <p>este año te encontré y me siento muy agradecido de tenerte en mi vida.</p>
+    </section>
+    <section class="lamina carta">
+      <p>Desde que estás, todo es diferente; eres una mujer muy linda y perfecta, que me ayudó a encontrar una mejor relación con Dios y me está haciendo mejor persona desde el día que te conocí.</p>
+    </section>
+    <section class="lamina carta larga">
+      <p>Gracias por los momentos difíciles que pasamos en esa relación a distancia, con la que fuiste muy valiente en aceptarla y en confiar en mí, porque nos amábamos y sabíamos que no nos podíamos perder el uno al otro, porque somos los amores de nuestras vidas.</p>
+    </section>
+    <section class="lamina carta">
+      <p>Entonces vamos a realizar un pequeño recap de este año tan espectacular y tan bueno, que quedará marcado para el resto de nuestras vidas.</p>
     </section>
 
-    <section class="cancion" aria-labelledby="titulo-cancion">
+    <section class="lamina cancion" aria-labelledby="titulo-cancion">
       <div class="cancion-texto">
         <h2 id="titulo-cancion">Nuestra canción</h2>
-        <p>Recuerdo que no era tan expresivo y no le había dedicado ninguna canción a alguien, y esta canción, Yoko de
-          Alvarito (tu artista favorito), tiene una letra súper bonita y expresa todo el amor que te tengo. Fue la
-          primera cancion de muchas que te voy a dedicar porque eres una mujer muy dulce y especial que hasta las
-          canciones quedan cortas para expresar que eres mi mundo!</p>
+        <p>Recuerdo que no era tan expresivo y no le había dedicado ninguna canción a alguien, y esta canción, Yoko de Alvarito (tu artista favorito), tiene una letra súper bonita y expresa todo el amor que te tengo. Fue la primera canción de muchas que te voy a dedicar, porque eres una mujer muy dulce y especial, que hasta las canciones quedan cortas para expresar que eres mi mundo. Me hiciste ser más expresivo y encontrar el valor tan bonito que tienen las canciones.</p>
       </div>
       <div class="reproductor" id="reproductor"></div>
     </section>
 
-    <section class="meses" aria-labelledby="titulo-meses">
-      <h2 id="titulo-meses">Nuestro 2026, mes a mes</h2>
-      <p class="ayuda">Toca un sobre para abrirlo.</p>
-      <ol class="sobres" id="sobres"></ol>
-    </section>
+    <!-- script.js pone aquí los diez meses -->
 
-    <section class="amanecer" id="amanecer" aria-labelledby="titulo-final">
+    <section class="lamina amanecer" id="amanecer" aria-labelledby="titulo-final">
       <div class="horizonte">
         <div class="sol" aria-hidden="true"></div>
         <h2 id="titulo-final">2027</h2>
       </div>
-      <p>Ahora que empezamos este nuevo 2027, viene un año de muchas alegrías. Ya en febrero tenemos una aventura a Peru
-        juntos de muchas que vamos a tener; estoy muy emocionado de que ese día ya llegue. Además tenemos el grado, por
-        lo que las cosas buenas que nos esperan van a ser geniales.Va ser un gran ano donde quiero que tu me acompanes
-        en cada momento</p>
+      <p>Ahora que empezamos este nuevo 2027, viene un año de muchas alegrías. Ya en febrero tenemos una aventura a Perú juntos, de muchas que vamos a tener; estoy muy emocionado de que ese día ya llegue. Además tenemos el grado, por lo que las cosas buenas que nos esperan van a ser geniales. Va a ser un gran año, donde quiero que tú me acompañes en cada momento.</p>
+      <button type="button" class="repetir" id="repetir">Volver a verlo</button>
     </section>
+
+    <button class="flecha izq" id="anterior" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="flecha der" id="siguiente" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </main>
 
-  <!-- Foto del mes -->
-  <dialog id="visor" aria-labelledby="visor-mes">
-    <div class="visor-caja">
-      <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
-      <article class="polaroid" id="polaroid">
-        <div class="marco">
-          <div class="carrete" id="carrete" tabindex="0" aria-label="Fotos del mes"></div>
-          <button class="flecha izq" id="foto-ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M15 5l-7 7 7 7" />
-            </svg></button>
-          <button class="flecha der" id="foto-sig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M9 5l7 7-7 7" />
-            </svg></button>
-        </div>
-        <div class="pie">
-          <h3 id="visor-mes"></h3>
-          <p id="visor-pie"></p>
-          <div class="puntos" id="puntos" aria-hidden="true"></div>
-        </div>
-      </article>
-      <nav class="saltos" aria-label="Cambiar de mes">
-        <button type="button" id="mes-ant"></button>
-        <button type="button" id="mes-sig"></button>
-      </nav>
-    </div>
+  <!-- Los diez sobres, para saltar a un mes -->
+  <dialog id="indice" aria-labelledby="titulo-meses">
+    <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="titulo-meses">Nuestro 2026, mes a mes</h2>
+    <ol class="sobres" id="sobres"></ol>
   </dialog>
 
   <script src="./script.js"></script>
 </body>
-
 </html>

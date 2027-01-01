@@ -1,14 +1,6 @@
-FOTOS
-Guarda aqui las fotos en minusculas y con extension .jpg:
-marzo.jpg abril.jpg mayo.jpg junio.jpg julio.jpg agosto.jpg
-septiembre.jpg octubre.jpg noviembre.jpg diciembre.jpg
+Las fotos de la pagina estan aqui. La lista, las fechas y los pies de foto
+se editan al inicio de script.js, en MESES.
 
-VARIAS FOTOS EN UN MES
-Agrega -2, -3, -4... sin saltar numeros. Se arma un carrusel solo:
-marzo.jpg  marzo-2.jpg  marzo-3.jpg
-
-PIES DE FOTO
-Se escriben al inicio de script.js, en la lista MESES.
-
-CANCION (opcional)
-yoko.mp3, solo si cambias reproductor a "mp3" en script.js.
+La carpeta fotos/ tiene los originales y NO se sube a GitHub:
+pesan mucho y llevan guardada la ubicacion GPS.
+En fotos/aparte/ estan las tres imagenes que no se incluyeron.
